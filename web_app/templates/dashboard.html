@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}控制台 - 会议录音声纹识别系统{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Top Navigation -->
+    <nav class="topnav">
+        <div class="topnav-left">
+            <div class="topnav-logo">
+                <svg width="28" height="28" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" stroke="#f59e0b" stroke-width="2" fill="none"/>
+                    <circle cx="40" cy="40" r="24" stroke="#f59e0b" stroke-width="1.5" fill="none" opacity="0.6"/>
+                    <circle cx="40" cy="40" r="12" fill="#f59e0b"/>
+                    <circle cx="40" cy="40" r="6" fill="#0c0c10"/>
+                </svg>
+                <span>会议声纹系统</span>
+            </div>
+            <div class="topnav-divider"></div>
+            <div class="topnav-section">控制台</div>
+        </div>
+
+        <div class="topnav-right">
+            <div class="topnav-user">
+                <div class="user-avatar">{{ username[:1]|upper }}</div>
+                <div class="user-info">
+                    <span class="user-name">{{ username }}</span>
+                    <span class="user-company">{{ company_name }}</span>
+                </div>
+            </div>
+            <a href="/logout" class="btn-logout">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16,17 21,12 16,7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                退出
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <div class="nav-group">
+                    <div class="nav-group-title">声纹管理</div>
+                    <ul class="nav-group-items">
+                        <li class="nav-item">
+                            <a href="/voiceprint/list" id="nav-voiceprint-list" class="nav-link">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                声纹列表
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/voiceprint/register" id="nav-voiceprint-register" class="nav-link">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="16"/>
+                                    <line x1="8" y1="12" x2="16" y2="12"/>
+                                </svg>
+                                注册声纹
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">会议记录</div>
+                    <ul class="nav-group-items">
+                        <li class="nav-item">
+                            <a href="/meeting" id="nav-meeting-process" class="nav-link">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5,3 19,12 5,21 5,3"/>
+                                </svg>
+                                生成标签
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/meeting/list" id="nav-meeting-list" class="nav-link">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                                历史记录
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-content">
+                    <div class="sidebar-footer-title">系统状态</div>
+                    <div class="sidebar-footer-value">运行正常</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            {% block page_content %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% endblock %}

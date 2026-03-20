@@ -1,0 +1,115 @@
+{% extends "dashboard.html" %}
+
+{% block title %}历史记录 - 会议录音声纹识别系统{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">历史会议记录</h1>
+        <p class="page-subtitle">查看和管理已处理的会议记录</p>
+    </div>
+</div>
+
+<div class="card">
+    {% if meetings %}
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>会议名称</th>
+                    <th>生成时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for meeting in meetings %}
+                <tr>
+                    <td><strong>{{ meeting.name }}</strong></td>
+                    <td>{{ meeting.created_at }}</td>
+                    <td class="actions">
+                        {% if meeting.md_file %}
+                        <a href="/meeting/download/{{ meeting.md_file }}" class="btn btn-sm btn-primary">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            MD
+                        </a>
+                        {% endif %}
+                        {% if meeting.json_file %}
+                        <a href="/meeting/download/{{ meeting.json_file }}" class="btn btn-sm btn-secondary">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                            JSON
+                        </a>
+                        {% endif %}
+                        <button onclick="deleteMeeting('{{ meeting.name }}', '{{ meeting.json_file }}', '{{ meeting.md_file }}')" class="btn btn-sm btn-danger">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3,6 5,6 21,6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                            删除
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14,2 14,8 20,8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+        </div>
+        <h3 class="empty-state-title">暂无历史会议记录</h3>
+        <p class="empty-state-text">处理您的第一个会议录音，开始生成声纹标注</p>
+        <a href="/meeting" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5,3 19,12 5,21 5,3"/>
+            </svg>
+            立即处理
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function deleteMeeting(name, jsonFile, mdFile) {
+    if (!confirm('确定要删除会议 "' + name + '" 吗？此操作不可恢复。')) {
+        return;
+    }
+
+    fetch('/meeting/delete', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            name: name,
+            json_file: jsonFile,
+            md_file: mdFile
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('删除成功');
+            location.reload();
+        } else {
+            alert('删除失败: ' + data.error);
+        }
+    })
+    .catch(error => {
+        alert('删除失败: ' + error);
+    });
+}
+</script>
+{% endblock %}

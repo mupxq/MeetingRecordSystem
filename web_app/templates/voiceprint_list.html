@@ -1,0 +1,73 @@
+{% extends "dashboard.html" %}
+
+{% block title %}声纹列表 - 会议录音声纹识别系统{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">声纹列表</h1>
+        <p class="page-subtitle">已注册的声音特征样本</p>
+    </div>
+    <div class="page-actions">
+        <a href="/voiceprint/register" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            注册新声纹
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    {% if voiceprints %}
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>声纹ID</th>
+                    <th>声纹名称</th>
+                    <th>描述</th>
+                    <th>来源音频</th>
+                    <th>创建时间</th>
+                    <th>更新时间</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vp in voiceprints %}
+                <tr>
+                    <td><code>{{ vp.id }}</code></td>
+                    <td><strong>{{ vp.meta.name }}</strong></td>
+                    <td>{{ vp.meta.description or '-' }}</td>
+                    <td>{{ vp.audio }}</td>
+                    <td>{{ vp.meta.created_at }}</td>
+                    <td>{{ vp.meta.updated_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+        </div>
+        <h3 class="empty-state-title">暂无注册的声纹</h3>
+        <p class="empty-state-text">注册您的声音特征，用于自动识别会议中的发言人</p>
+        <a href="/voiceprint/register" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            立即注册
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

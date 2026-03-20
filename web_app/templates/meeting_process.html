@@ -1,0 +1,128 @@
+{% extends "dashboard.html" %}
+
+{% block title %}生成会议标签 - 会议录音声纹识别系统{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">生成会议记录标签</h1>
+        <p class="page-subtitle">根据笔聊笔记名称自动识别说话人并生成标注</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5,3 19,12 5,21 5,3"/>
+            </svg>
+            处理设置
+        </h2>
+    </div>
+    <div class="card-body">
+        {% if error %}
+        <div class="alert alert-error">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if success and meeting %}
+        <div class="alert alert-success">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+            </svg>
+            {{ success }}
+        </div>
+
+        <div class="result-section">
+            <h3>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                </svg>
+                处理结果
+            </h3>
+            <p><strong>会议名称：</strong>{{ meeting.note_title }}</p>
+            <p><strong>生成时间：</strong>{{ meeting.created_at }}</p>
+
+            <div class="download-buttons">
+                <a href="#" onclick="downloadFile('{{ meeting.md_file }}')" class="btn btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    下载 Markdown 文档
+                </a>
+                <a href="#" onclick="downloadFile('{{ meeting.json_file }}')" class="btn btn-secondary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                    </svg>
+                    下载 JSON 数据
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <form method="post" action="/meeting" class="form">
+            <div class="form-group">
+                <label for="note_name">会议文档名 <span class="required">*</span></label>
+                <input type="text" id="note_name" name="note_name" class="form-input" required
+                       placeholder="请输入笔聊笔记名称，如：企业AI学习小组活动">
+                <p class="form-hint">输入您在笔聊中的笔记名称，系统将自动查找并处理</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5,3 19,12 5,21 5,3"/>
+                    </svg>
+                    开始处理
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            处理说明
+        </h2>
+    </div>
+    <div class="card-body">
+        <ol class="process-steps">
+            <li>根据您输入的会议名称，在笔聊中查找对应笔记</li>
+            <li>获取笔聊笔记中已标注的说话人内容</li>
+            <li>解析笔记中的说话人时间戳信息</li>
+            <li>对超过15秒的连续发言片段进行声纹识别，匹配真实姓名</li>
+            <li>生成带说话人标注的会议记录文档</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function basename(path) {
+    return path.split('/').pop();
+}
+
+function downloadFile(path) {
+    var filename = basename(path);
+    window.location.href = '/meeting/download/' + filename;
+}
+</script>
+{% endblock %}

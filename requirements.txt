@@ -1,0 +1,14 @@
+# 会议录音声纹识别工具依赖
+python-dotenv
+requests
+faiss-cpu
+onnxruntime
+git+https://github.com/wenet-e2e/wespeaker.git
+
+# Web 应用依赖
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+s3prl
+peft

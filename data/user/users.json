@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "admin123",
+      "company_id": "default_company",
+      "company_name": "默认公司",
+      "user_id": "561d1c40-624f-42c4-8553-44d65cf79b12",
+      "voiceprint_index_path": "data/default_company/voiceprint.index",
+      "voiceprint_meta_path": "data/default_company/voiceprint_meta.json"
+    }
+  ]
+}

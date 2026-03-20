@@ -1,0 +1,117 @@
+{% extends "dashboard.html" %}
+
+{% block title %}注册声纹 - 会议录音声纹识别系统{% endblock %}
+
+{% block page_content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">注册新声纹</h1>
+        <p class="page-subtitle">上传音频样本以创建声音特征</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+            基本信息
+        </h2>
+    </div>
+    <div class="card-body">
+        {% if error %}
+        <div class="alert alert-error">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert alert-success">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+            </svg>
+            {{ success }}
+        </div>
+        {% endif %}
+
+        {% if not voiceprint_available %}
+        <div class="alert alert-warning">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            声纹识别模块未安装。声纹功能暂时不可用。请运行: <code>pip install faiss-cpu wespeaker</code>
+        </div>
+        {% endif %}
+
+        <form method="post" action="/voiceprint/register" enctype="multipart/form-data" class="form">
+            <div class="form-group">
+                <label for="name">真实姓名 <span class="required">*</span></label>
+                <input type="text" id="name" name="name" class="form-input" required placeholder="请输入真实姓名">
+            </div>
+
+            <div class="form-group">
+                <label for="description">个人描述</label>
+                <textarea id="description" name="description" class="form-input" rows="3" placeholder="请输入个人描述（可选）"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="audio_file">音频文件 <span class="required">*</span></label>
+                <input type="file" id="audio_file" name="audio_file" class="form-input" accept="audio/*" required style="padding: 10px 0; border-style: dashed;">
+                <p class="form-hint">支持 WAV、MP3、OGG 格式的音频文件</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" {% if not voiceprint_available %}disabled{% endif %}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    </svg>
+                    注册声纹
+                </button>
+                <a href="/voiceprint/list" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            注册说明
+        </h2>
+    </div>
+    <div class="card-body">
+        <ol class="process-steps">
+            <li>准备一段清晰的语音音频，建议时长 30 秒以上</li>
+            <li>音频应包含稳定的说话声音，避免背景音乐或噪音</li>
+            <li>上传音频文件并填写您的真实姓名</li>
+            <li>系统将自动提取声纹特征并保存</li>
+            <li>注册完成后，系统可自动识别会议中的发言人</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('record_audio_btn').addEventListener('click', function() {
+    alert('网页端录音功能正在开发中，敬请期待！');
+});
+</script>
+{% endblock %}
